@@ -2,9 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView } from 'react-native';
 import useHealthStore from '../store/useHealthStore';
 
-const SMOKE_COOLDOWN_MS = 7200000; // 2 hours
-const TEA_COOLDOWN_MS = 3600000;   // 1 hour
-
 const formatTime = (ms) => {
   if (ms <= 0) return null;
   const totalSeconds = Math.floor(ms / 1000);
@@ -25,7 +22,9 @@ const HabitScreen = () => {
     lastSmokeTime,
     lastTeaTime,
     logSmoke,
-    logTea
+    logTea,
+    getCurrentSmokeCooldown,
+    baseTeaCooldown
   } = useHealthStore();
 
   const [smokeRemaining, setSmokeRemaining] = useState(0);
@@ -36,16 +35,18 @@ const HabitScreen = () => {
       const now = Date.now();
 
       if (lastSmokeTime) {
+        const smokeCooldownDuration = getCurrentSmokeCooldown();
         const elapsedSmoke = now - lastSmokeTime;
-        const remainingSmoke = SMOKE_COOLDOWN_MS - elapsedSmoke;
+        const remainingSmoke = smokeCooldownDuration - elapsedSmoke;
         setSmokeRemaining(remainingSmoke > 0 ? remainingSmoke : 0);
       } else {
         setSmokeRemaining(0);
       }
 
       if (lastTeaTime) {
+        const teaCooldownDuration = baseTeaCooldown;
         const elapsedTea = now - lastTeaTime;
-        const remainingTea = TEA_COOLDOWN_MS - elapsedTea;
+        const remainingTea = teaCooldownDuration - elapsedTea;
         setTeaRemaining(remainingTea > 0 ? remainingTea : 0);
       } else {
         setTeaRemaining(0);
@@ -58,7 +59,7 @@ const HabitScreen = () => {
     const interval = setInterval(calculateRemaining, 1000);
 
     return () => clearInterval(interval);
-  }, [lastSmokeTime, lastTeaTime]);
+  }, [lastSmokeTime, lastTeaTime, getCurrentSmokeCooldown, baseTeaCooldown]);
 
   const isSmokeDisabled = smokeRemaining > 0;
   const isTeaDisabled = teaRemaining > 0;
@@ -99,6 +100,11 @@ const HabitScreen = () => {
             {isSmokeDisabled ? `Available in ${formatTime(smokeRemaining)}` : 'Log Smoke'}
           </Text>
         </TouchableOpacity>
+        {isSmokeDisabled && (
+          <Text style={styles.lockedText}>
+            System Locked. Consume 150 Calories.
+          </Text>
+        )}
       </View>
     </SafeAreaView>
   );
@@ -165,6 +171,13 @@ const styles = StyleSheet.create({
   },
   buttonTextDisabled: {
     color: '#757575', // Slightly darker text for disabled state for readability
+  },
+  lockedText: {
+    fontSize: 14,
+    fontWeight: '700',
+    marginTop: 12,
+    textAlign: 'center',
+    color: '#1A73E8', // Primary Blue
   }
 });
 
