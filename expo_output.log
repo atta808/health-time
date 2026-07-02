@@ -1,0 +1,20 @@
+
+> health-time@1.0.0 web
+> expo start --web --clear
+
+Starting project at /app
+Starting Metro Bundler
+
+warning: Bundler cache is empty, rebuilding (this may take a minute)
+The following packages should be updated for best compatibility with the installed expo version:
+  babel-preset-expo@57.0.1 - expected version: ~55.0.8
+Your project may not work correctly until you install the expected versions of the packages.
+Waiting on http://localhost:8081
+Logs for your project will appear below.
+Web ./index.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+Web ./index.js ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 99.1% (225/226)
+Web Bundled 4793ms index.js (230 modules)
+ LOG  [web] Logs will appear in the browser console
+Web ./index.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+Web Bundled 21ms index.js (1 module)
+ LOG  [web] Logs will appear in the browser console

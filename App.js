@@ -1,6 +1,6 @@
 import React from 'react';
-import PlanScreen from './src/screens/PlanScreen';
+import HabitScreen from './src/screens/HabitScreen';
 
 export default function App() {
-  return <PlanScreen />;
+  return <HabitScreen />;
 }
