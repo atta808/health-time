@@ -1,6 +1,6 @@
 import React from 'react';
-import PlanScreen from './src/screens/PlanScreen';
+import AppNavigator from './src/navigation/AppNavigator';
 
 export default function App() {
-  return <PlanScreen />;
+  return <AppNavigator />;
 }
