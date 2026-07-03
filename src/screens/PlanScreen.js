@@ -1,4 +1,4 @@
-import React from "react"; // Removed { useState }
+import React, { useState } from "react";
 import {
   StyleSheet,
   Text,
@@ -7,7 +7,7 @@ import {
   TouchableOpacity,
   SafeAreaView,
 } from "react-native";
-import useHealthStore from "../store/useHealthStore"; // Add this line
+import useHealthStore from "../store/useHealthStore";
 
 // Mock data simulating the DeepSeek JSON response
 const aiData = {
@@ -65,20 +65,25 @@ const aiData = {
 };
 
 export default function PlanScreen() {
-  // State to track which meals have been eaten today
-  const [completedMeals, setCompletedMeals] = useState({});
+  const { completedMeals, toggleMeal, calculateDailyHealthScore } = useHealthStore();
 
-  const toggleMeal = (id) => {
-    setCompletedMeals((prev) => ({
-      ...prev,
-      [id]: !prev[id],
-    }));
-  };
+  const healthScore = calculateDailyHealthScore();
+
+  // Style decision based on score
+  const scoreColor = healthScore >= 75 ? '#1A73E8' : (healthScore <= 40 ? '#D32F2F' : '#4A4A4A');
 
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.container}>
         <Text style={styles.headerTitle}>Daily Action Plan</Text>
+
+        {/* Daily Health Score Meter */}
+        <View style={styles.scoreContainer}>
+          <View style={[styles.scoreCircle, { borderColor: scoreColor }]}>
+            <Text style={[styles.scoreValue, { color: scoreColor }]}>{healthScore}</Text>
+          </View>
+          <Text style={styles.scoreTitle}>Daily Health Score</Text>
+        </View>
 
         {/* Target Summary Cards */}
         <View style={styles.summaryContainer}>
@@ -144,7 +149,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#F8F9FA",
   },
   container: {
-    padding: 20,
+    padding: 20, // Clean nested top padding
     paddingBottom: 40,
   },
   headerTitle: {
@@ -153,6 +158,34 @@ const styles = StyleSheet.create({
     color: "#4A4A4A",
     marginBottom: 24,
     textAlign: "center",
+  },
+  scoreContainer: {
+    alignItems: 'center',
+    marginBottom: 30,
+  },
+  scoreCircle: {
+    width: 120,
+    height: 120,
+    borderRadius: 60,
+    borderWidth: 6,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    marginBottom: 12,
+    elevation: 4,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+  },
+  scoreValue: {
+    fontSize: 40,
+    fontWeight: 'bold',
+  },
+  scoreTitle: {
+    fontSize: 16,
+    color: '#4A4A4A',
+    fontWeight: '600',
   },
   summaryContainer: {
     flexDirection: "row",
